@@ -1,7 +1,7 @@
 plugins {
     id("groovy")
     id("football-server.application-conventions")
-    id("com.revolut.jooq-docker") version "0.3.12"
+    id("com.revolut.jooq-docker") version "0.3.14"
 }
 
 version = "1.0.0"

@@ -1,11 +1,11 @@
 [versions]
 flyway = "10.17.1"
-groovy = "4.0.23"
+groovy = "6.0.0"
+spock = "2.5-groovy-6.0"
 jooq = "3.19.11"
-mockito = "5.12.0"
+mockito = "5.22.0"
 log4j = "2.21.0"
 postgresqlDriver = "42.7.3"
-spock = "2.4-M4-groovy-4.0"
 testcontainers = "2.0.5"
 
 [libraries]
@@ -38,4 +38,4 @@ testing-mockito = { group = "org.mockito", name = "mockito-core", version.ref = 
 testing-tcontainers = { group = "org.testcontainers", name = "testcontainers", version.ref = "testcontainers" }
 testing-tcontainers-postgresql = { group = "org.testcontainers", name = "testcontainers-postgresql", version.ref = "testcontainers" }
 
-gradlePlugin-shadowJar = { module = "gradle.plugin.com.github.johnrengelman:shadow", version = "7.1.2" }
+gradlePlugin-shadowJar = { module = "com.gradleup.shadow:com.gradleup.shadow.gradle.plugin", version = "9.6.1" }
