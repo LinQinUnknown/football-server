@@ -59,8 +59,7 @@ final class WebSocketLobbyHandler extends SimpleChannelInboundHandler<WebSocketF
     }
 
     private void pairBothClients(final ConnectedClient client, final ConnectedClient opponent) {
-        final var urlForNewGame = this.activeGames.createNewGame(client, opponent);
-        this.lobby.pair(() -> urlForNewGame, client, opponent);
+        this.lobby.pair(() -> this.activeGames.createNewGame(client, opponent), client, opponent);
     }
 
     private void onNotRequestToPlay(

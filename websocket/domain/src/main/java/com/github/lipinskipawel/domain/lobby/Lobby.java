@@ -86,9 +86,8 @@ public final class Lobby {
     }
 
     public void pair(final Supplier<String> endpoint, final ConnectedClient first, final ConnectedClient second) {
-        final boolean areBothInLobby = executesUnderLock(() -> {
-            final var areBothInTheLobby = checkWhetherBothAreInLobby(first, second);
-            if (areBothInTheLobby) {
+        final boolean paired = executesUnderLock(() -> {
+            if (checkWhetherBothAreInLobby(first, second) && !first.getUsername().equals(second.getUsername())) {
                 this.connectedClients.remove(first);
                 this.connectedClients.remove(second);
                 return true;
@@ -96,7 +95,7 @@ public final class Lobby {
                 return false;
             }
         });
-        if (areBothInLobby) {
+        if (paired) {
             final var reply = PlayPairing
                 .aPlayPairing()
                 .withRedirectEndpoint(endpoint.get())

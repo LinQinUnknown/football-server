@@ -17,6 +17,27 @@ class WebSocketLobbyHandlerTest implements WithAssertions {
     private final ConnectedClientFactory factory = new ConnectedClientFactory(authClient);
 
     @Test
+    void shouldKeepPlayerInLobbyWhenTheyRequestToPlayThemselves() {
+        authClient.register("me");
+        final var channel = new EmbeddedChannel(new WebSocketLobbyHandler(lobby, activeGames, factory));
+        try {
+            final var client = factory.from(channel, "me_token");
+            lobby.accept(client);
+            channel.releaseOutbound();
+
+            channel.writeInbound(new TextWebSocketFrame("""
+                {"opponent":{"username":"me"}}
+                """));
+
+            assertThat(channel.isOpen()).isTrue();
+            assertThat(lobby.isInLobby(client)).isTrue();
+            assertThat(channel.outboundMessages()).isEmpty();
+        } finally {
+            channel.finishAndReleaseAll();
+        }
+    }
+
+    @Test
     void shouldPassGameMoveWithoutReleasingMessage() {
         authClient.register("me");
         final var channel = new EmbeddedChannel(new WebSocketLobbyHandler(lobby, activeGames, factory));
