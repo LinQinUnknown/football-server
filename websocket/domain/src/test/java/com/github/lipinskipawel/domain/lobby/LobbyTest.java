@@ -86,6 +86,22 @@ class LobbyTest implements WithAssertions {
     @Nested
     class PairingClients {
         @Test
+        void shouldNotPairClientsWithTheSameUsername() {
+            final var first = new TestConnectedClient("a");
+            final var second = new TestConnectedClient("a");
+            final var lobby = Lobby.of();
+            lobby.accept(first);
+            lobby.accept(second);
+
+            lobby.pair(() -> fail("No game should be created"), first, second);
+
+            assertThat(lobby.isInLobby(first)).isTrue();
+            assertThat(lobby.isInLobby(second)).isTrue();
+            assertThat(first.isClosed()).isFalse();
+            assertThat(second.isClosed()).isFalse();
+        }
+
+        @Test
         void shouldPairTwoClientsWhenRequested() {
             final var numberOfConnectedClients = new ArrayList<ConnectedClient>();
             final var firstClient = new TestConnectedClient("a");
